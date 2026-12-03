@@ -194,7 +194,11 @@
     }
     if ($book.turn("animating")) $book.turn("stop");
     const bounds = bookElement.getBoundingClientRect();
-    const clickedRight = clientX >= bounds.left + bounds.width / 2;
+    // In single-page mode the entire visible page is the forward-turn target.
+    // Splitting it in half made clicks on the left side try to go backward,
+    // which is especially confusing on the opening menu page.
+    const clickedRight = dimensions().display === "single"
+      || clientX >= bounds.left + bounds.width / 2;
     if (clickedRight) turnNext();
     else turnPrevious();
   };
