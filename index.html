@@ -281,7 +281,7 @@
 
   <!-- 7.1 TOP RIBBON -->
   <header id="top-ribbon" class="fixed top-0 left-0 right-0 z-50 bg-[#EBE4D9]/95 backdrop-blur-sm border-b-2 border-[#8B1A1A]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <div class="w-full pl-0 pr-4 sm:pr-6 lg:pr-8 h-20 flex items-center justify-between gap-4">
       <!-- Left: Brand Logo -->
       <a href="#home" class="flex items-center group shrink-0" aria-label="Balaji Family Dhaba Home">
         <img loading="lazy" src="assets/restaurant-logo.jpg" alt="Balaji Family Dhaba" class="h-20 w-auto max-w-none object-contain" />
@@ -522,7 +522,12 @@
             <p id="menu-search-status" class="mt-1 min-h-4 text-right text-xs text-[#6E1212]/75" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <iframe id="menu-booklet-frame" data-src="Menu/index.html" title="Balaji Family Dhaba menu booklet" scrolling="no" class="mx-auto block border-0 bg-[#EBE4D9]"></iframe>
+        <div id="menu-booklet-frame-wrap" class="relative mx-auto">
+          <iframe id="menu-booklet-frame" data-src="Menu/index.html" title="Balaji Family Dhaba menu booklet" scrolling="no" class="block border-0 bg-[#EBE4D9]"></iframe>
+          <div id="menu-booklet-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#EBE4D9] text-[#8B1A1A]" role="status" aria-live="polite">
+            <span id="menu-booklet-loading-message">Loading menu&hellip;</span>
+          </div>
+        </div>
         <p class="mt-3 text-center font-accent text-xl sm:text-2xl text-[#8B1A1A]">Click to flip to the next page</p>
         <div class="mt-5 flex justify-center">
           <button id="close-menu-btn" type="button" class="px-8 py-3 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] text-[#EBE4D9] font-display text-xl tracking-wide border-2 border-[#B8860B] transition-colors">Close menu</button>
@@ -751,10 +756,13 @@
       const closedCover = document.getElementById('closed-book-cover');
       const openView = document.getElementById('open-booklet-view');
       const frame = document.getElementById('menu-booklet-frame');
+      const frameWrap = document.getElementById('menu-booklet-frame-wrap');
+      const loadingOverlay = document.getElementById('menu-booklet-loading');
       const closeButton = document.getElementById('close-menu-btn');
       const menuSection = document.getElementById('menu-booklet-section');
       const searchInput = document.getElementById('menu-search-input');
       const searchStatus = document.getElementById('menu-search-status');
+      let menuFrameLoaded = false;
 
       function syncBookletDimensions() {
         const sectionWidth = menuSection.clientWidth;
@@ -768,8 +776,10 @@
         closedCover.style.width = `${pageWidth}px`;
         closedCover.style.height = `${bookHeight}px`;
         closedCover.style.aspectRatio = 'auto';
-        frame.style.width = `${bookWidth + (single ? 24 : 48)}px`;
-        frame.style.height = `${bookHeight}px`;
+        frameWrap.style.width = `${bookWidth + (single ? 24 : 48)}px`;
+        frameWrap.style.height = `${bookHeight}px`;
+        frame.style.width = '100%';
+        frame.style.height = '100%';
       }
 
       function sendSearch() {
@@ -788,7 +798,12 @@
         searchStatus.textContent = !query ? '' : event.data.found ? 'Dish found in the menu' : 'No matching dish found';
       });
       searchInput.addEventListener('input', sendSearch);
-      frame.addEventListener('load', sendSearch);
+      frame.addEventListener('load', () => {
+        if (frame.getAttribute('src') !== frame.dataset.src) return;
+        menuFrameLoaded = true;
+        loadingOverlay.classList.add('hidden');
+        sendSearch();
+      });
       window.addEventListener('resize', syncBookletDimensions);
       syncBookletDimensions();
 
@@ -800,7 +815,11 @@
         openView.classList.remove('anim-book-open');
         void openView.offsetWidth;
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) openView.classList.add('anim-book-open');
-        frame.src = frame.dataset.src;
+        if (frame.getAttribute('src') !== frame.dataset.src) {
+          loadingOverlay.classList.remove('hidden');
+          frame.src = frame.dataset.src;
+        } else if (menuFrameLoaded) loadingOverlay.classList.add('hidden');
+        else loadingOverlay.classList.remove('hidden');
         closedCover.setAttribute('aria-expanded', 'true');
       }
 
@@ -816,7 +835,6 @@
           closedCover.classList.remove('anim-cover-return');
           void closedCover.offsetWidth;
           if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) closedCover.classList.add('anim-cover-return');
-          frame.src = 'about:blank';
           closedCover.setAttribute('aria-expanded', 'false');
           closedCover.focus();
         };
@@ -825,7 +843,6 @@
           openView.classList.add('hidden');
           openView.classList.remove('anim-book-open', 'anim-book-close');
           closedView.classList.remove('hidden');
-          frame.src = 'about:blank';
           closedCover.setAttribute('aria-expanded', 'false');
           closedCover.focus();
           return;

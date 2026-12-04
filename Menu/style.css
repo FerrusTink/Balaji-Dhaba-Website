@@ -208,22 +208,22 @@ body {
 .flipbook::after {
   position: absolute;
   z-index: 8;
-  top: 50%;
+  top: auto;
+  bottom: 12px;
   color: #8B1A1A;
-  font: 600 10px "Montserrat", sans-serif;
+  font: 600 40px "Montserrat", sans-serif;
   letter-spacing: .12em;
   opacity: .52;
   pointer-events: none;
   transition: opacity .2s ease;
 }
 
-.flipbook::before { left: 12px; content: "←"; font-size: 20px; }
-.flipbook::after { right: 12px; content: "→"; font-size: 20px; }
+.flipbook::before { left: 12px; content: "←"; }
+.flipbook::after { right: 12px; content: "→"; }
 .flipbook:hover::before, .flipbook:hover::after { opacity: .9; }
 .flipbook:active { cursor: grabbing; }
 
 @media (max-width: 720px) {
-  .flipbook::before, .flipbook::after { top: auto; bottom: 12px; font-size: 20px; }
   .flipbook::before { left: 10px; }
   .flipbook::after { right: 10px; }
 }

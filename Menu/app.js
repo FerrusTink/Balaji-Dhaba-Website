@@ -193,7 +193,7 @@
     else turnPrevious();
   };
 
-  bookElement.addEventListener("click", turnFromClick);
+  bookElement.addEventListener("click", turnFromClick, true);
   window.addEventListener("keydown", event => {
     if (event.key === "ArrowRight") turnNext();
     if (event.key === "ArrowLeft") turnPrevious();
@@ -211,4 +211,5 @@
         alignFinalPage(Math.min(page, pageRecords.length));
     }, 120);
   });
+
 })();
