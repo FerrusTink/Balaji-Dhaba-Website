@@ -186,42 +186,14 @@
     else requestBookClose();
   };
 
-  const turnFromX = (clientX, target) => {
-    const clickedPage = target?.closest?.(".page");
-    if (Number(clickedPage?.dataset.bookPage) === pageRecords.length) {
-      requestBookClose();
-      return;
-    }
+  const turnFromClick = event => {
     if ($book.turn("animating")) $book.turn("stop");
     const bounds = bookElement.getBoundingClientRect();
-    // In single-page mode the entire visible page is the forward-turn target.
-    // Splitting it in half made clicks on the left side try to go backward,
-    // which is especially confusing on the opening menu page.
-    const clickedRight = dimensions().display === "single"
-      || clientX >= bounds.left + bounds.width / 2;
-    if (clickedRight) turnNext();
+    if (event.clientX >= bounds.left + bounds.width / 2) turnNext();
     else turnPrevious();
   };
 
-  let pointerStart = null;
-  let lastPointerTurnAt = -Infinity;
-  window.addEventListener("pointerdown", event => {
-    if (!bookElement.contains(event.target) || !event.isPrimary || event.button !== 0) return;
-    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  }, true);
-  window.addEventListener("pointerup", event => {
-    if (!pointerStart || event.pointerId !== pointerStart.id) return;
-    const start = pointerStart;
-    pointerStart = null;
-    if (!bookElement.contains(event.target) || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
-    lastPointerTurnAt = performance.now();
-    turnFromX(event.clientX, event.target);
-  }, true);
-  window.addEventListener("pointercancel", () => { pointerStart = null; }, true);
-  window.addEventListener("click", event => {
-    if (!bookElement.contains(event.target)) return;
-    if (performance.now() - lastPointerTurnAt > 400) turnFromX(event.clientX, event.target);
-  }, true);
+  bookElement.addEventListener("click", turnFromClick);
   window.addEventListener("keydown", event => {
     if (event.key === "ArrowRight") turnNext();
     if (event.key === "ArrowLeft") turnPrevious();
