@@ -1,6 +1,6 @@
 (() => {
   const sourceSheets = window.MENU_DATA || [];
-  const PAGE_ITEM_LIMIT = 16;
+  const PAGE_ITEM_LIMIT = 17;
   const FIRST_MENU_PAGE = 2;
   const bookElement = document.getElementById("flipbook");
   const $book = $(bookElement);
@@ -160,6 +160,26 @@
     bookElement.querySelectorAll(".menu-row[data-item-name]").forEach(row => {
       const matches = Boolean(query) && row.dataset.itemName.toLocaleLowerCase().includes(query);
       row.classList.toggle("search-match", matches);
+      const name = row.querySelector(".item-name");
+      const number = name.querySelector(".item-no");
+      let nameContent = document.createTextNode(row.dataset.itemName);
+      if (matches) {
+        const text = row.dataset.itemName;
+        const fragment = document.createDocumentFragment();
+        let from = 0;
+        let at;
+        while ((at = text.toLocaleLowerCase().indexOf(query, from)) !== -1) {
+          fragment.append(document.createTextNode(text.slice(from, at)));
+          const mark = document.createElement("mark");
+          mark.className = "search-highlight";
+          mark.textContent = text.slice(at, at + query.length);
+          fragment.append(mark);
+          from = at + query.length;
+        }
+        fragment.append(document.createTextNode(text.slice(from)));
+        nameContent = fragment;
+      }
+      name.replaceChildren(...[number, nameContent].filter(Boolean));
       if (matches && !firstMatch) firstMatch = row;
     });
     if (query && firstMatch) {

@@ -109,6 +109,8 @@ body {
 }
 
 .price-head {
+  grid-column: 2;
+  justify-self: end;
   align-self: start;
   margin-top: 12px;
   padding-bottom: 4px;
@@ -162,6 +164,8 @@ body {
   border-radius: 4px;
   background: rgba(184, 134, 11, .2);
 }
+
+.search-highlight { background: #f4ca5a; color: #6E1212; border-radius: 2px; }
 
 .item-name {
   min-width: 0;
