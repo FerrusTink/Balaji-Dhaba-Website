@@ -138,26 +138,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Tilted Interior Ribbon Cards (start blank/hidden until snake ribbon reaches their centre) */
-    .interior-card {
-      background-color: #000000;
-      border: 3px solid var(--maroon);
-      box-shadow: 0 14px 32px rgba(110, 18, 18, 0.22);
-      opacity: 0;
-      transform: scale(0.76) translateY(22px);
-      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.35s ease;
-      will-change: opacity, transform;
-    }
-    .interior-card.card-visible[data-tilt="-3"] { opacity: 1; transform: rotate(-3deg) scale(1); }
-    .interior-card.card-visible[data-tilt="3"]  { opacity: 1; transform: rotate(3deg) scale(1); }
-    .interior-card.card-visible[data-tilt="-2"] { opacity: 1; transform: rotate(-2deg) scale(1); }
-    .interior-card.card-visible[data-tilt="2"]  { opacity: 1; transform: rotate(2deg) scale(1); }
-    .interior-card.card-visible:hover {
-      transform: rotate(0deg) scale(1.04) !important;
-      box-shadow: 0 22px 44px rgba(110, 18, 18, 0.34);
-      z-index: 10;
-    }
-
     /* Booklet 3D Flip Animations */
     .booklet-stage {
       perspective: 2200px;
@@ -364,7 +344,7 @@
     <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 max-w-6xl mx-auto">
       <!-- Branch 1: Nacharam -->
       <div class="location-branch-card flex flex-col items-center text-center group">
-        <a href="https://maps.app.goo.gl/zUUdvGgVfwMHMfKJ6" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Nacharam on Google Maps">
+        <a href="https://maps.app.goo.gl/sAUeTsQ6rQEnshan7" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Nacharam on Google Maps">
           <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 text-[#EBE4D9]" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 102 L18 56 Q18 42 28 38 Q30 26 42 24 Q48 14 60 12 Q72 14 78 24 Q90 26 92 38 Q102 42 102 56 L102 102" />
             <path d="M12 102 L108 102" stroke-width="2.6" />
@@ -380,14 +360,14 @@
           </svg>
         </a>
         <div class="location-branch-copy mt-5 flex flex-col items-center">
-          <a href="https://maps.app.goo.gl/zUUdvGgVfwMHMfKJ6" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Nacharam</a>
+          <a href="https://maps.app.goo.gl/sAUeTsQ6rQEnshan7" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Nacharam</a>
           <span class="text-xs text-[#8B1A1A]/75 mt-1">Open in Google Maps &rarr;</span>
         </div>
       </div>
 
       <!-- Branch 2: Habsiguda -->
       <div class="location-branch-card flex flex-col items-center text-center group">
-        <a href="https://maps.app.goo.gl/5ZLeC7aiWDQQEv196" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Habsiguda on Google Maps">
+        <a href="https://maps.app.goo.gl/BnNVcLxK3euieZt99" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Habsiguda on Google Maps">
           <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 text-[#EBE4D9]" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 102 L18 56 Q18 42 28 38 Q30 26 42 24 Q48 14 60 12 Q72 14 78 24 Q90 26 92 38 Q102 42 102 56 L102 102" />
             <path d="M12 102 L108 102" stroke-width="2.6" />
@@ -403,14 +383,14 @@
           </svg>
         </a>
         <div class="location-branch-copy mt-5 flex flex-col items-center">
-          <a href="https://maps.app.goo.gl/5ZLeC7aiWDQQEv196" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Habsiguda</a>
+          <a href="https://maps.app.goo.gl/BnNVcLxK3euieZt99" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Habsiguda</a>
           <span class="text-xs text-[#8B1A1A]/75 mt-1">Open in Google Maps &rarr;</span>
         </div>
       </div>
 
       <!-- Branch 3: Value Zone, Nacharam -->
       <div class="location-branch-card col-span-1 sm:col-span-2 flex flex-col items-center text-center group">
-        <a href="https://maps.app.goo.gl/1qju1j4KDZ1FT6JN7" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Value Zone, Nacharam on Google Maps">
+        <a href="https://maps.app.goo.gl/d2gKRx5fz3WmaxBZ9" target="_blank" rel="noopener noreferrer" class="location-circle-link w-48 h-48 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-full bg-[#8B1A1A] hover:bg-[#6E1212] border-4 border-[#B8860B]/70 shadow-xl flex flex-col items-center justify-center p-5 transition-all duration-300 group-hover:scale-105" aria-label="Balaji Family Dhaba Value Zone, Nacharam on Google Maps">
           <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 text-[#EBE4D9]" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 102 L18 56 Q18 42 28 38 Q30 26 42 24 Q48 14 60 12 Q72 14 78 24 Q90 26 92 38 Q102 42 102 56 L102 102" />
             <path d="M12 102 L108 102" stroke-width="2.6" />
@@ -426,42 +406,9 @@
           </svg>
         </a>
         <div class="location-branch-copy mt-5 flex flex-col items-center">
-          <a href="https://maps.app.goo.gl/1qju1j4KDZ1FT6JN7" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Value Zone, Nacharam</a>
+          <a href="https://maps.app.goo.gl/d2gKRx5fz3WmaxBZ9" target="_blank" rel="noopener noreferrer" class="font-display text-2xl sm:text-3xl text-[#8B1A1A] hover:text-[#6E1212] underline decoration-[#B8860B]/60 underline-offset-4 transition-colors">Value Zone, Nacharam</a>
           <span class="text-xs text-[#8B1A1A]/75 mt-1">Open in Google Maps &rarr;</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7.3.1 THE INTERIORS (6 images across screen-wide ribbons of 3 tilted images with varying aspect ratios & sizes) -->
-  <section id="interiors" class="py-12 sm:py-16 overflow-hidden">
-    <div class="text-center mb-10 px-4">
-      <h2 class="reveal-item font-display text-4xl sm:text-5xl text-[#8B1A1A]">The Interiors</h2>
-    </div>
-
-    <!-- Ribbon 1: Emerges from Left -> Right like a crawling snake -->
-    <div id="interior-row-1" class="relative w-full py-12 mb-10">
-      <svg id="snake-svg-1" viewBox="0 0 1440 240" preserveAspectRatio="none" class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-48 sm:h-56 pointer-events-none drop-shadow-[0_12px_16px_rgba(90,12,12,0.24)]" aria-hidden="true">
-        <path id="snake-gold-1" d="M -50,125 C 140,45 280,195 470,115 C 660,35 810,195 1010,120 C 1190,50 1330,175 1490,115" fill="none" stroke="#B8860B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" />
-        <path id="snake-body-1" d="M -50,125 C 140,45 280,195 470,115 C 660,35 810,195 1010,120 C 1190,50 1330,175 1490,115" fill="none" stroke="#8B1A1A" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div class="relative max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-around gap-8 md:gap-6">
-        <div class="interior-card media-frame w-64 sm:w-72 aspect-[4/3] rounded-sm" data-row="1" data-tilt="-3" aria-label="Interior showcase frame 1"></div>
-        <div class="interior-card media-frame w-52 sm:w-56 aspect-[3/4] rounded-sm" data-row="1" data-tilt="3" aria-label="Interior showcase frame 2"></div>
-        <div class="interior-card media-frame w-72 sm:w-80 aspect-[16/9] rounded-sm" data-row="1" data-tilt="-2" aria-label="Interior showcase frame 3"></div>
-      </div>
-    </div>
-
-    <!-- Ribbon 2: Emerges from Right -> Left like a crawling snake -->
-    <div id="interior-row-2" class="relative w-full py-12">
-      <svg id="snake-svg-2" viewBox="0 0 1440 240" preserveAspectRatio="none" class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-48 sm:h-56 pointer-events-none drop-shadow-[0_12px_16px_rgba(90,12,12,0.24)]" aria-hidden="true">
-        <path id="snake-gold-2" d="M 1490,120 C 1300,195 1150,45 960,125 C 770,205 620,45 430,120 C 250,190 110,60 -50,125" fill="none" stroke="#B8860B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" />
-        <path id="snake-body-2" d="M 1490,120 C 1300,195 1150,45 960,125 C 770,205 620,45 430,120 C 250,190 110,60 -50,125" fill="none" stroke="#8B1A1A" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div class="relative max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-around gap-8 md:gap-6">
-        <div class="interior-card media-frame w-56 sm:w-60 aspect-square rounded-sm" data-row="2" data-tilt="2" aria-label="Interior showcase frame 4"></div>
-        <div class="interior-card media-frame w-72 sm:w-80 aspect-[4/3] rounded-sm" data-row="2" data-tilt="-3" aria-label="Interior showcase frame 5"></div>
-        <div class="interior-card media-frame w-52 sm:w-56 aspect-[3/4] rounded-sm" data-row="2" data-tilt="3" aria-label="Interior showcase frame 6"></div>
       </div>
     </div>
   </section>
@@ -475,17 +422,17 @@
       </div>
 
       <div id="star-dishes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 lg:gap-16">
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Paneer Tadka">
+        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Paneer Tadka" style="background-image: url('assets/paneer-tadka.png'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Paneer Tadka</span>
           </div>
         </div>
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Manchuria">
+        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Manchuria" style="background-image: url('assets/veg-manchuria.png'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Veg Manchuria</span>
           </div>
         </div>
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Biryani">
+        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Biryani" style="background-image: url('assets/veg-biryani.png'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Veg Biryani</span>
           </div>
@@ -1026,7 +973,7 @@
     })();
 
     // =========================================================
-    // 1C. PRESENTATION SCROLL REVEALS & SNAKE-CRAWLING INTERIOR RIBBONS
+    // 1C. PRESENTATION SCROLL REVEALS
     // =========================================================
     (function setupPresentationAnimations() {
       // Staggered section reveal animations
@@ -1041,103 +988,9 @@
         revealObserver.observe(el);
       });
 
-      // Snake-crawling Interior Ribbons (Row 1: L->R, Row 2: R->L) + Center-Measured Photo Reveals
-      const interiorsSec = document.getElementById('interiors');
-      const svg1 = document.getElementById('snake-svg-1');
-      const svg2 = document.getElementById('snake-svg-2');
-      const paths1 = [document.getElementById('snake-gold-1'), document.getElementById('snake-body-1')];
-      const paths2 = [document.getElementById('snake-gold-2'), document.getElementById('snake-body-2')];
-      const row1Cards = Array.from(document.querySelectorAll('.interior-card[data-row="1"]'));
-      const row2Cards = Array.from(document.querySelectorAll('.interior-card[data-row="2"]'));
-
-      if (!interiorsSec || !paths1[1] || !paths2[1]) return;
-
-      const len1 = paths1[1].getTotalLength();
-      const len2 = paths2[1].getTotalLength();
-      [...paths1, ...paths2].forEach((p, idx) => {
-        const l = idx < 2 ? len1 : len2;
-        p.style.strokeDasharray = `${l}`;
-        p.style.strokeDashoffset = `${l}`;
-      });
-
-      let row1Centers = [];
-      let row2Centers = [];
-
-      function measurePhotoCenters() {
-        const r1 = svg1.getBoundingClientRect();
-        const r2 = svg2.getBoundingClientRect();
-        row1Centers = row1Cards.map((card) => {
-          const cr = card.getBoundingClientRect();
-          const cx = cr.left + cr.width / 2;
-          return ((cx - r1.left) / Math.max(1, r1.width)) * 1440;
-        });
-        row2Centers = row2Cards.map((card) => {
-          const cr = card.getBoundingClientRect();
-          const cx = cr.left + cr.width / 2;
-          return ((cx - r2.left) / Math.max(1, r2.width)) * 1440;
-        });
-      }
-
-      measurePhotoCenters();
-      window.addEventListener('resize', measurePhotoCenters);
-      window.addEventListener('load', measurePhotoCenters);
-
-      let currentP1 = 0;
-      let currentP2 = 0;
-      let lastScrollY = window.scrollY;
-      let scrollVelocity = 0;
-
-      window.addEventListener('scroll', () => {
-        const nowY = window.scrollY;
-        scrollVelocity = Math.min(180, Math.abs(nowY - lastScrollY));
-        lastScrollY = nowY;
-      }, { passive: true });
-
       function clamp01(v) {
         return Math.max(0, Math.min(1, v));
       }
-
-      function tickSnake() {
-        const vh = window.innerHeight || 800;
-        const secRect = interiorsSec.getBoundingClientRect();
-
-        // Map scroll progress across #interiors: Row 1 crawls first, then Row 2 crawls R->L
-        const rawProgress = clamp01((vh * 0.85 - secRect.top) / (secRect.height + vh * 0.15));
-        const targetP1 = clamp01(rawProgress * 1.95);
-        const targetP2 = clamp01((rawProgress - 0.38) * 1.95);
-
-        // Speed up animation proportionally to user scroll intensity/speed
-        const adaptiveEase = Math.min(0.88, 0.16 + scrollVelocity * 0.012);
-        scrollVelocity *= 0.85;
-
-        currentP1 += (targetP1 - currentP1) * adaptiveEase;
-        currentP2 += (targetP2 - currentP2) * adaptiveEase;
-
-        // Update SVG dashoffsets
-        const off1 = len1 * (1 - currentP1);
-        const off2 = len2 * (1 - currentP2);
-        paths1.forEach((p) => { p.style.strokeDashoffset = `${off1}`; });
-        paths2.forEach((p) => { p.style.strokeDashoffset = `${off2}`; });
-
-        // Find exact leading tip of each crawling ribbon and reveal photos when ribbon reaches their measured center
-        const tip1 = paths1[1].getPointAtLength(currentP1 * len1);
-        const tip2 = paths2[1].getPointAtLength(currentP2 * len2);
-
-        row1Cards.forEach((card, i) => {
-          const centerX = row1Centers[i] ?? (300 + i * 400);
-          card.classList.toggle('card-visible', currentP1 > 0.02 && tip1.x >= centerX);
-        });
-
-        row2Cards.forEach((card, i) => {
-          const centerX = row2Centers[i] ?? (300 + i * 400);
-          // Row 2 crawls Right -> Left, so tip2.x starts at 1490 and moves down past each centerX
-          card.classList.toggle('card-visible', currentP2 > 0.02 && tip2.x <= centerX);
-        });
-
-        requestAnimationFrame(tickSnake);
-      }
-
-      requestAnimationFrame(tickSnake);
 
       // Star Dishes one-by-one appearance upon scrolling
       const starGrid = document.getElementById('star-dishes-grid');
