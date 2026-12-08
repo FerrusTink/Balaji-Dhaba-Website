@@ -53,11 +53,10 @@
       });
       addPage();
     });
-
   }
 
   function itemMarkup(item) {
-    const prices = item.prices.map((price, index) => {
+    const prices = item.prices.map(price => {
       const display = price === "-" ? "—" : price;
       return `<span class="price-cell"><span class="price${price === "-" ? " price-unavailable" : ""}">${escapeHtml(display)}</span></span>`;
     }).join("");

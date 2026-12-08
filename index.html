@@ -13,9 +13,6 @@
     :root {
       --maroon: #8B1A1A;
       --cream: #EBE4D9;
-      --oxblood: #6E1212;
-      --gold: #B8860B;
-      --black-frame: #000000;
     }
 
     html {
@@ -138,61 +135,38 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Booklet 3D Flip Animations */
-    .booklet-stage {
-      perspective: 2200px;
+    .interior-card {
+      border: 3px solid var(--maroon);
+      box-shadow: 0 14px 32px rgba(110, 18, 18, 0.22);
+      opacity: 0;
+      transform: scale(0.76) translateY(22px);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow 0.35s ease;
+      will-change: opacity, transform;
+    }
+    .interior-card.card-visible[data-tilt="-3"] { opacity: 1; transform: rotate(-3deg) scale(1); }
+    .interior-card.card-visible[data-tilt="3"] { opacity: 1; transform: rotate(3deg) scale(1); }
+    .interior-card.card-visible[data-tilt="-2"] { opacity: 1; transform: rotate(-2deg) scale(1); }
+    .interior-card.card-visible[data-tilt="2"] { opacity: 1; transform: rotate(2deg) scale(1); }
+    .interior-card.card-visible:hover {
+      transform: rotate(0deg) scale(1.04) !important;
+      box-shadow: 0 22px 44px rgba(110, 18, 18, 0.34);
+      z-index: 10;
+    }
+    .interior-ribbon-path {
+      stroke-dasharray: 10000;
+      stroke-dashoffset: 10000;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .interior-card { opacity: 1; transform: none; transition: none; }
+      .interior-ribbon-path { stroke-dashoffset: 0 !important; }
     }
 
-    .book-spread {
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes flipLeftAnim {
-      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
-      45% { transform: rotateY(-18deg) scale(0.985); opacity: 0.72; }
-      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
-    }
-
-    @keyframes flipRightAnim {
-      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
-      45% { transform: rotateY(18deg) scale(0.985); opacity: 0.72; }
-      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
-    }
-
-    @keyframes multiFlipLeftAnim {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      25% { transform: rotateY(-26deg); opacity: 0.55; }
-      50% { transform: rotateY(8deg); opacity: 0.8; }
-      75% { transform: rotateY(-14deg); opacity: 0.65; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
-
-    @keyframes multiFlipRightAnim {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      25% { transform: rotateY(26deg); opacity: 0.55; }
-      50% { transform: rotateY(-8deg); opacity: 0.8; }
-      75% { transform: rotateY(14deg); opacity: 0.65; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
-
+    /* Menu cover open and close motion */
     @keyframes bookOpenAnim {
       0% { transform: perspective(1600px) rotateY(-35deg) scale(0.94); opacity: 0.4; }
       100% { transform: perspective(1600px) rotateY(0deg) scale(1); opacity: 1; }
     }
 
-    .anim-flip-left {
-      animation: flipLeftAnim 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-flip-right {
-      animation: flipRightAnim 0.46s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-multi-left {
-      animation: multiFlipLeftAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .anim-multi-right {
-      animation: multiFlipRightAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
     .anim-book-open {
       animation: bookOpenAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -234,11 +208,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Ornamental border */
-    .temple-border {
-      border: 2px solid var(--maroon);
-      box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px rgba(139, 26, 26, 0.35);
-    }
     /* Red leather textured cover */
     .red-leather-cover {
       background-color: #9E1B1B;
@@ -413,6 +382,35 @@
     </div>
   </section>
 
+  <!-- THE INTERIORS -->
+  <section id="interiors" class="py-12 sm:py-16 overflow-hidden">
+    <div class="text-center mb-8 px-4">
+      <h2 class="reveal-item font-display text-4xl sm:text-5xl text-[#8B1A1A]">The Interiors</h2>
+    </div>
+    <div class="interior-ribbon-row relative w-full py-10 sm:py-12 mb-6" data-direction="forward">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-48 sm:h-56 pointer-events-none drop-shadow-[0_12px_16px_rgba(90,12,12,0.24)]" aria-hidden="true">
+        <path class="interior-ribbon-path" d="M -50,125 C 140,45 280,195 470,115 C 660,35 810,195 1010,120 C 1190,50 1330,175 1490,115" fill="none" stroke="#B8860B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="interior-ribbon-path" d="M -50,125 C 140,45 280,195 470,115 C 660,35 810,195 1010,120 C 1190,50 1330,175 1490,115" fill="none" stroke="#8B1A1A" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="relative max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-around gap-8 md:gap-6">
+        <figure class="interior-card media-frame w-52 sm:w-56 lg:w-60 aspect-[4/5] rounded-sm" data-tilt="-3"><img loading="lazy" src="assets/interior-dining-room.jpg" alt="Dining room with booth seating and warm ceiling lights" class="w-full h-full object-cover" /></figure>
+        <figure class="interior-card media-frame w-72 sm:w-80 aspect-[4/3] rounded-sm" data-tilt="3"><img loading="lazy" src="assets/interior-blue-booths.jpg" alt="Blue booth seating and wood-paneled dining room" class="w-full h-full object-cover" /></figure>
+        <figure class="interior-card media-frame w-52 sm:w-56 lg:w-60 aspect-[4/5] rounded-sm" data-tilt="-2"><img loading="lazy" src="assets/interior-chandelier.jpg" alt="Decorative chandelier and wood feature wall" class="w-full h-full object-cover" /></figure>
+      </div>
+    </div>
+    <div class="interior-ribbon-row relative w-full py-10 sm:py-12" data-direction="reverse">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-48 sm:h-56 pointer-events-none drop-shadow-[0_12px_16px_rgba(90,12,12,0.24)]" aria-hidden="true">
+        <path class="interior-ribbon-path" d="M 1490,120 C 1300,195 1150,45 960,125 C 770,205 620,45 430,120 C 250,190 110,60 -50,125" fill="none" stroke="#B8860B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="interior-ribbon-path" d="M 1490,120 C 1300,195 1150,45 960,125 C 770,205 620,45 430,120 C 250,190 110,60 -50,125" fill="none" stroke="#8B1A1A" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="relative max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-around gap-8 md:gap-6">
+        <figure class="interior-card media-frame w-52 sm:w-56 lg:w-60 aspect-[4/5] rounded-sm" data-tilt="2"><img loading="lazy" src="assets/interior-seating.jpg" alt="Dining area with booths and illuminated ceiling" class="w-full h-full object-cover" /></figure>
+        <figure class="interior-card media-frame w-52 sm:w-56 lg:w-60 aspect-[4/5] rounded-sm" data-tilt="-3"><img loading="lazy" src="assets/interior-aisle.jpg" alt="Aisle between booth seating in the dining room" class="w-full h-full object-cover" /></figure>
+        <figure class="interior-card media-frame w-72 sm:w-80 aspect-[4/3] rounded-sm" data-tilt="3"><img loading="lazy" src="assets/interior-entrance.jpg" alt="Balaji Family Dhaba entrance" class="w-full h-full object-cover" /></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- STAR DISHES & MUST TRY -->
   <section id="star-dishes" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#8B1A1A] text-[#EBE4D9]">
     <div class="max-w-7xl mx-auto">
@@ -422,17 +420,17 @@
       </div>
 
       <div id="star-dishes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 lg:gap-16">
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Paneer Tadka" style="background-image: url('assets/paneer-tadka.png'); background-size: cover; background-position: center;">
+          <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Paneer Tadka" style="background-image: url('assets/paneer-tadka.jpg'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Paneer Tadka</span>
           </div>
         </div>
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Manchuria" style="background-image: url('assets/veg-manchuria.png'); background-size: cover; background-position: center;">
+        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Manchuria" style="background-image: url('assets/veg-manchuria.jpg'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Veg Manchuria</span>
           </div>
         </div>
-        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Biryani" style="background-image: url('assets/veg-biryani.png'); background-size: cover; background-position: center;">
+        <div class="star-dish-card group relative mx-auto w-full max-w-xs aspect-[4/3] overflow-hidden rounded-md border-2 border-[#8B1A1A] bg-[#EBE4D9] shadow-lg" aria-label="Veg Biryani" style="background-image: url('assets/veg-biryani.jpg'); background-size: cover; background-position: center;">
           <div class="absolute inset-0 bg-[#6E1212]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
             <span class="font-display text-3xl text-[#EBE4D9]">Veg Biryani</span>
           </div>
@@ -518,7 +516,7 @@
 
     <div class="marquee-wrapper py-2">
       <div id="reviews-marquee-track" class="marquee-track gap-6 px-3">
-        <!-- 10 Reviews x2 injected by JS for zero-jump seamless infinite loop -->
+        <!-- 8 reviews x2 injected by JS for zero-jump seamless infinite loop -->
       </div>
     </div>
   </section>
@@ -542,9 +540,6 @@
         revealed = true;
         document.body.classList.remove('site-loading');
         loader.hidden = true;
-        document.querySelectorAll('img[loading="lazy"]').forEach((image) => {
-          image.loading = 'eager';
-        });
         video.preload = 'auto';
         video.play().catch(() => {});
       }
@@ -823,35 +818,31 @@
     })();
 
     // =========================================================
-    // 4. REVIEWS: 10 Reviews in Seamless Infinite Horizontal Marquee
+    // 4. REVIEWS: 8 Reviews in Seamless Infinite Horizontal Marquee
     // =========================================================
     (function setupReviewsMarquee() {
       const REVIEWS = [
-        { name: 'Raghavendra Rao', branch: 'Nacharam', rating: 5, text: 'Felt like a true family celebration. The Paneer Tadka and Veg Manchuria came out piping hot with generous portions.' },
-        { name: 'Sneha Kulkarni', branch: 'Habsiguda', rating: 5, text: 'Best Veg Biryani and Chilli Paneer in the area. Our parents loved the calm, traditional temple-inspired ambience.' },
-        { name: 'Karthik Reddy', branch: 'Value Zone, Nacharam', rating: 5, text: 'Great value for money without compromising on taste. The Schezwan Noodles and Garlic Naan are our weekend ritual.' },
-        { name: 'Ananya Sharma', branch: 'Habsiguda', rating: 5, text: 'Warm hospitality from the moment we walked in. Ideal place to bring grandparents and kids together for dinner.' },
-        { name: 'Praveen Kumar', branch: 'Nacharam', rating: 4, text: 'Crispy Veg Manchuria and rich Dal Makhani—portions easily feed a full table. Quick service even on Sunday nights.' },
-        { name: 'Meenakshi Iyer', branch: 'Value Zone, Nacharam', rating: 5, text: 'Clean, welcoming dining hall and authentic flavours. The Kaju Paneer Masala and Butter Naan combo is unbeatable.' },
-        { name: 'Siddharth Verma', branch: 'Nacharam', rating: 5, text: 'Ordered through Swiggy first, then visited with family. Even better dine-in experience with sizzling hot starters.' },
-        { name: 'Divya Nair', branch: 'Habsiguda', rating: 5, text: 'Finally an Indo-Chinese spot that feels like a proper family feast rather than a rushed stall. Loved the Double Ka Meetha!' },
-        { name: 'Venkatesh Goud', branch: 'Value Zone, Nacharam', rating: 4, text: 'Consistent quality every single time. Their Veg Handi Biryani and Paneer 65 never disappoint our group.' },
-        { name: 'Lakshmi Narayana', branch: 'Nacharam', rating: 5, text: 'Respectful staff, comforting food, and honest pricing. Balaji Family Dhaba truly lives up to the Family in its name.' }
+        { name: 'surya prakash', rating: 4, text: 'The food served in Balaji Family Dhaba is good — we tried Garlic, Butter Naan and Pudina butter roti with Kaju Butter Masala, and everything tasted great. The mint naan stood out for its freshness, and the gravy was rich and creamy. However, the cleanliness inside the restaurant could be improved. With better upkeep, this place has strong potential as a go-to spot for tasty vegetarian food.' },
+        { name: 'Shatrughna Bajad', rating: 5, text: '“Maharaja Paneer” is the best and most unique dish here. (My favorite) Very good quality food and great service, we always prefer this restaurant for gatherings and parties. For 4 years now I have been a regular at this family restaurant located near the Spar market. This is the recently opened branch of the same "New Santosh Family Dhaba".' },
+        { name: 'Bapu Nitturi', rating: 5, text: 'I am vexed with high end restaurants charging exorbitant prices without quality. Here it was Tasty food with lot of variety and especially being vegetarian only restaurant adds icing on the cake.' },
+        { name: 'Rahul Baid', rating: 5, text: "Balaji family dhaba ,Whether you're in the mood for North Indian classics or some quick snacks, Balaji Family Dhaba delivers on taste and quality. Highly recommended for family outings or even casual dinners with friends!" },
+        { name: 'shrithan 28', rating: 4, text: "The food is worth the price, palak paneer was one the best I've ever had. The atmosphere is a bit downgrade. Overall experience was good." },
+        { name: 'Rakesh Sirvi', rating: 4, text: 'Very good food.' },
+        { name: 'Mukesh Jaggu', rating: 5, text: 'One of the very best family veg restaurant ever been in Hyderabad..... Food and atmosphere is the best I suggest keep the staff in well dress uniformed..' },
+        { name: 'Debranjan Maity', rating: 5, text: 'Highly recommend pure veg restaurant . With high class ambience , best place to have food with family in Hyderabad ,well hygiene and friendly staff.' }
       ];
 
       const track = document.getElementById('reviews-marquee-track');
       const cardHTML = (r) => `
         <article class="w-80 sm:w-96 shrink-0 bg-[#EBE4D9] border-2 border-[#8B1A1A] rounded-md p-6 shadow-md flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 mb-3">
               <span class="text-[#B8860B] text-base tracking-widest" aria-label="${r.rating} out of 5 stars">${'&#9733;'.repeat(r.rating)}${'&#9734;'.repeat(5 - r.rating)}</span>
-              <span class="font-descriptor text-[9px] text-[#8B1A1A]/75">${r.branch}</span>
             </div>
             <p class="text-sm text-[#8B1A1A] leading-relaxed">&ldquo;${r.text}&rdquo;</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-[#8B1A1A]/20 flex items-center justify-between">
+          <div class="mt-4 pt-3 border-t border-[#8B1A1A]/20">
             <span class="font-display text-lg text-[#6E1212]">${r.name}</span>
-            <span class="font-accent text-xs text-[#8B1A1A]/70">Verified Diner</span>
           </div>
         </article>
       `;
@@ -990,6 +981,69 @@
 
       function clamp01(v) {
         return Math.max(0, Math.min(1, v));
+      }
+
+      const interiorRows = Array.from(document.querySelectorAll('.interior-ribbon-row')).map((row) => {
+        const svg = row.querySelector('svg');
+        const paths = Array.from(row.querySelectorAll('.interior-ribbon-path'));
+        const bodyPath = paths[1];
+        return {
+          row,
+          svg,
+          paths,
+          bodyPath,
+          reverse: row.dataset.direction === 'reverse',
+          length: bodyPath ? bodyPath.getTotalLength() : 0,
+          svgWidth: 0,
+          cardCenters: []
+        };
+      });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let ribbonTickQueued = false;
+      function measureInteriorRows() {
+        interiorRows.forEach((item) => {
+          if (!item.svg || !item.bodyPath) return;
+          item.length = item.bodyPath.getTotalLength();
+          item.paths.forEach((path) => {
+            path.style.strokeDasharray = `${item.length}`;
+          });
+          const svgRect = item.svg.getBoundingClientRect();
+          item.svgWidth = svgRect.width;
+          item.cardCenters = Array.from(item.row.querySelectorAll('.interior-card'), (card) => {
+            const rect = card.getBoundingClientRect();
+            return ((rect.left + rect.width / 2 - svgRect.left) / Math.max(1, item.svgWidth)) * 1440;
+          });
+        });
+      }
+      function updateInteriorRibbons() {
+        ribbonTickQueued = false;
+        if (reducedMotion) return;
+        const vh = window.innerHeight || 800;
+        interiorRows.forEach(({ row, paths, bodyPath, length, cardCenters, reverse }) => {
+          if (!bodyPath || !length) return;
+          const rect = row.getBoundingClientRect();
+          const progress = clamp01((vh * 0.85 - rect.top) / (rect.height + vh * 0.15));
+          paths.forEach((path) => {
+            path.style.strokeDashoffset = `${length * (1 - progress)}`;
+          });
+          const tipX = bodyPath.getPointAtLength(progress * length).x;
+          row.querySelectorAll('.interior-card').forEach((card, index) => {
+            const centerX = cardCenters[index] ?? 720;
+            card.classList.toggle('card-visible', progress > 0.02 && (reverse ? tipX <= centerX : tipX >= centerX));
+          });
+        });
+      }
+      function queueInteriorRibbonUpdate() {
+        if (ribbonTickQueued) return;
+        ribbonTickQueued = true;
+        requestAnimationFrame(updateInteriorRibbons);
+      }
+      if (!reducedMotion && interiorRows.length) {
+        window.addEventListener('scroll', queueInteriorRibbonUpdate, { passive: true });
+        window.addEventListener('resize', () => { measureInteriorRows(); queueInteriorRibbonUpdate(); }, { passive: true });
+        window.addEventListener('load', () => { measureInteriorRows(); queueInteriorRibbonUpdate(); }, { once: true });
+        measureInteriorRows();
+        queueInteriorRibbonUpdate();
       }
 
       // Star Dishes one-by-one appearance upon scrolling
